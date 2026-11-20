@@ -249,8 +249,8 @@
     var complete = res.open.length === 0;
     var h = '<div class="demo-result">';
     h += '<div class="demo-status ' + (complete ? "is-ok" : "is-open") + '">';
-    h += '<strong>' + (complete ? "Angebotsreif – an Kalkulation übergeben" : "Rückfrage nötig: " + res.open.length + (res.open.length === 1 ? " offener Punkt" : " offene Punkte")) + '</strong>';
-    h += '<span>ausgewertet in ' + esc(ms.toLocaleString("de-DE", { maximumFractionDigits: 1 })) + ' ms</span></div>';
+    h += '<strong>' + (complete ? "Alle Pflichtangaben erkannt" : "Rückfrage nötig: " + res.open.length + (res.open.length === 1 ? " offener Punkt" : " offene Punkte")) + '</strong>';
+    h += '<span>vereinfachte Auswertung im Browser</span></div>';
 
     h += '<ul class="demo-fields">';
     res.fields.forEach(function (f) {

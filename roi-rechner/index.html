@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ROI-Rechner Prozessautomatisierung | Agentic Gateway</title>
-  <meta name="description" content="Rechnen Sie selbst nach, ob sich die Automatisierung von Anfrage und Angebot lohnt: Zeitersparnis, ROI, Amortisation, drei Szenarien. Alle Formeln offen." />
+  <meta name="description" content="Rechenbeispiel mit Ihren eigenen Zahlen: Könnte sich die Automatisierung des Anfrage-Eingangs lohnen? ROI, Amortisation, drei Szenarien. Alle Formeln offen." />
   <meta name="robots" content="index, follow" />
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/legal.css" />
   <link rel="canonical" href="https://agentic-gateway.de/roi-rechner/" />
   <meta property="og:title" content="ROI-Rechner Prozessautomatisierung | Agentic Gateway" />
-  <meta property="og:description" content="Lohnt sich die Automatisierung von Anfrage und Angebot? Selbst nachrechnen, mit offenen Formeln und drei Szenarien." />
+  <meta property="og:description" content="Könnte sich die Automatisierung des Anfrage-Eingangs lohnen? Rechenbeispiel mit offenen Formeln und drei Szenarien." />
   <meta property="og:url" content="https://agentic-gateway.de/roi-rechner/" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://agentic-gateway.de/og-image.png?v=2" />
+  <meta property="og:image" content="https://agentic-gateway.de/og-image.png?v=3" />
   <meta property="og:locale" content="de_DE" />
   <meta property="og:site_name" content="Agentic Gateway" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -61,23 +61,22 @@
           </span>
           <span class="brand-copy">
             <span class="brand-title">Agentic Gateway</span>
-            <span class="brand-subtitle">KI-Agentur · ROI-Rechner</span>
+            <span class="brand-subtitle">KI-Automatisierung · ROI-Rechner</span>
           </span>
         </a>
         <div class="nav-links">
           <a href="/">Startseite</a>
-          <a href="/#preise">Preise</a>
           <a href="/#kontakt">Kontakt</a>
+          <a href="/anfrage-eingang-automatisieren/" class="nav-cta" style="padding:9px 16px;" data-cta="roi-nav">Zum Angebot</a>
         </div>
       </div>
     </nav>
 
     <main class="content">
       <div class="eyebrow">Wirtschaftlichkeit</div>
-      <h1 class="headline">Lohnt sich die Automatisierung von Anfrage und Angebot?</h1>
+      <h1 class="headline">Könnte sich die Automatisierung Ihres Anfrage-Eingangs lohnen? Ein Rechenbeispiel.</h1>
       <p class="lead">
-        Tragen Sie Ihre eigenen Zahlen ein. Der Rechner zeigt, wie viel Zeit frei wird, welcher Teil davon
-        wirklich Geld ist, wann sich die Investition trägt und welche Annahme das Ergebnis am stärksten bewegt.
+        Tragen Sie Ihre eigenen Zahlen ein. Der Rechner rechnet aus, wie viel Zeit unter diesen Annahmen frei würde, welcher Teil davon Geld wäre und welche Annahme das Ergebnis am stärksten bewegt. Messwerte zum Paket haben wir nicht.
         Es wird nichts übertragen; die Rechnung läuft nur in Ihrem Browser. Vorbelegt sind Beispielwerte, keine Messwerte.
       </p>
 
@@ -100,7 +99,7 @@
                 <div class="roi-field">
                   <label for="minutenNachher">Minuten je Vorgang mit Automatisierung</label>
                   <input id="minutenNachher" inputmode="decimal" value="20" />
-                  <small>Inklusive Prüfung und Freigabe durch Ihr Team</small>
+                  <small>Inklusive Prüfung und Freigabe durch Ihr Team. Der vorbelegte Wert ist ein Beispiel, gemessen haben wir ihn nicht.</small>
                 </div>
                 <div class="roi-field">
                   <label for="stundensatz">Voll belasteter Stundensatz (€)</label>
@@ -119,17 +118,17 @@
                 <div class="roi-field">
                   <label for="einmalkosten">Einmalkosten Umsetzung (€)</label>
                   <input id="einmalkosten" inputmode="decimal" value="2900" />
-                  <small>z. B. Paket „Anfrage-Eingang automatisiert“</small>
+                  <small>z. B. Paket „Anfrage-Eingang automatisieren“</small>
                 </div>
                 <div class="roi-field">
                   <label for="interneEinmalkosten">Interne Einmalkosten (€)</label>
                   <input id="interneEinmalkosten" inputmode="decimal" value="440" />
-                  <small>Ihre Stunden für Einführung und Schulung × Stundensatz</small>
+                  <small>Ihre Stunden für die Einführung × Stundensatz</small>
                 </div>
                 <div class="roi-field">
                   <label for="laufendeKostenProMonat">Laufende Kosten pro Monat (€)</label>
-                  <input id="laufendeKostenProMonat" inputmode="decimal" value="149" />
-                  <small>Software-Abo, KI-Nutzung, interne Pflege</small>
+                  <input id="laufendeKostenProMonat" inputmode="decimal" value="0" />
+                  <small>z. B. KI-Verbrauch, Server, Betreuung. Ihre laufenden Kosten stehen im Angebot.</small>
                 </div>
                 <div class="roi-field">
                   <label for="sonstigeEinsparungProMonat">Weitere belegbare Einsparung pro Monat (€)</label>
@@ -139,7 +138,7 @@
                 <div class="roi-field">
                   <label for="zusatzAuftraegeProMonat">Zusätzliche Aufträge pro Monat</label>
                   <input id="zusatzAuftraegeProMonat" inputmode="decimal" value="0" />
-                  <small>Etwa weil Angebote schneller rausgehen. Im Zweifel 0.</small>
+                  <small>Nur wenn Sie das begründen können. Im Zweifel 0.</small>
                 </div>
                 <div class="roi-field">
                   <label for="deckungsbeitragJeAuftrag">Deckungsbeitrag je zusätzlichem Auftrag (€)</label>
@@ -159,10 +158,11 @@
 
       <section class="card" aria-live="polite">
         <div class="card-inner">
-          <h2>Ergebnis (Basis-Szenario)</h2>
+          <h2>Rechenbeispiel (Basis-Szenario)</h2>
+          <p>Rechnung mit den Zahlen oben. Keine Messung und keine Zusage.</p>
           <div class="roi-kpis">
-            <div class="roi-kpi"><span>Gesparte Stunden / Monat</span><strong id="k-stunden">–</strong></div>
-            <div class="roi-kpi"><span>Cashwirksamer Nutzen / Monat</span><strong id="k-nutzen">–</strong></div>
+            <div class="roi-kpi"><span>Rechnerisch frei werdende Stunden / Monat</span><strong id="k-stunden">–</strong></div>
+            <div class="roi-kpi"><span>Rechnerischer Nutzen / Monat</span><strong id="k-nutzen">–</strong></div>
             <div class="roi-kpi"><span>ROI im Zeitraum</span><strong id="k-roi">–</strong></div>
             <div class="roi-kpi"><span>Amortisation</span><strong id="k-amort">–</strong></div>
           </div>
@@ -170,7 +170,7 @@
 
           <h3>Drei Szenarien</h3>
           <p>Die Szenarien unterscheiden sich nur darin, wie viel der erwarteten Zeitersparnis tatsächlich eintritt:
-            konservativ 50 %, Basis 80 %, optimistisch 100 %. Das sind Annahmen, keine Messwerte.</p>
+            konservativ 50 %, Basis 80 %, optimistisch 100 %. Das sind Annahmen, keine Messwerte zum Paket.</p>
           <div class="roi-scroll">
             <table class="roi-table">
               <thead><tr><th>Szenario</th><th>Stunden / Monat</th><th>Netto / Monat</th><th>Netto im Zeitraum</th><th>ROI</th><th>Amortisation</th></tr></thead>
@@ -202,17 +202,17 @@
             mit dem Anteil, den Sie als cashwirksam angeben. Das Ergebnis ist eine Rechnung mit Ihren Annahmen, keine Zusage.
             Prüfen Sie Ihre Annahmen anhand eigener Vorgänge, bevor Sie eine Umsetzung beauftragen.</p>
           <p id="k-kalk"></p>
-          <p><a class="roi-cta" href="/#kontakt">Software und Einrichtung anfragen</a></p>
+          <p><a class="roi-cta" href="/anfrage-eingang-automatisieren/" data-cta="roi-angebot">Zum Paket Anfrage-Eingang automatisieren</a></p>
         </div>
       </section>
     </main>
 
     <footer class="footer">
       <div class="footer-inner">
-        <div><strong>Agentic Gateway</strong> · KI-Agentur für Fertigungsbetriebe · Rodgau</div>
+        <div><strong>Agentic Gateway</strong> · KI-Automatisierung für den Mittelstand · Rodgau</div>
         <div class="footer-links">
           <a href="/">Startseite</a>
-          <a href="/software/">Software</a>
+          <a href="/anfrage-eingang-automatisieren/" data-cta="footer-angebot">Anfrage-Eingang automatisieren</a>
           <a href="/blog/">Blog</a>
           <a href="/impressum/">Impressum</a>
           <a href="/datenschutz/">Datenschutz</a>
@@ -282,7 +282,7 @@
         document.getElementById("k-roi").textContent = prozent(basis.roiProzent);
         document.getElementById("k-amort").textContent = amort(basis.amortisation);
         document.getElementById("k-text").textContent =
-          "In " + n + " Monaten: Nutzen " + eur.format(basis.gesamtnutzen) + ", Kosten " + eur.format(basis.gesamtkosten) +
+          "Rechenbeispiel für " + n + " Monate: Nutzen " + eur.format(basis.gesamtnutzen) + ", Kosten " + eur.format(basis.gesamtkosten) +
           ", Netto " + eur.format(basis.nettoGesamt) + "." + (basis.amortisation.grund ? " Hinweis: " + basis.amortisation.grund + "." : "");
         document.getElementById("k-kalk").textContent =
           "Zum Vergleich, falls jede freie Stunde Geld wäre (kalkulatorisch, kein Cashflow): ROI " + prozent(basis.roiKalkulatorischProzent) + ".";

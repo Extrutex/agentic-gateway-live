@@ -1206,6 +1206,8 @@ summary:focus-visible {
   text-align: left;
 }
 
+.foot button[hidden] { display: none; }
+
 .foot a:hover,
 .foot button:hover {
   color: var(--ink);
