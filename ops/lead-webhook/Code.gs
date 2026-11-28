@@ -33,7 +33,8 @@ var CONFIG = {
   DRAFT_ENABLED: true,
   DRAFT_MODEL: "claude-sonnet-5-5",
   DRAFT_DAILY_CAP: 30,
-  DRAFT_MAX_TOKENS: 600
+  // Sonnet 5.5 denkt standardmäßig, und das Denken zählt gegen max_tokens: Platz für Denken und ~150 Wörter lassen.
+  DRAFT_MAX_TOKENS: 4000
 };
 
 var COLUMNS = [
@@ -377,7 +378,13 @@ function draftReply_(lead) {
     return;
   }
   var data = JSON.parse(res.getContentText());
-  var text = (data.content && data.content[0] && data.content[0].text || "").trim();
+  // Nur Textblöcke: Vor dem Text kann ein Denkblock stehen (content[0] ist dann kein Text).
+  var text = (data.content || []).filter(function (b) { return b && b.type === "text"; })
+    .map(function (b) { return b.text || ""; }).join("").trim();
+  if (data.stop_reason === "max_tokens") {
+    console.error("Claude-Entwurf abgeschnitten (max_tokens) – kein Entwurf angelegt");
+    return;
+  }
   if (!text || text.indexOf("KEINENTWURF") !== -1) return;
 
   var opts = { name: CONFIG.SENDER_NAME, replyTo: CONFIG.REPLY_TO };
