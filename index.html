@@ -963,7 +963,7 @@
           <span class="eyebrow">Kostenloser KI-Check</span>
           <h2 class="display">Wo könnte KI Ihren Betrieb zuerst entlasten?</h2>
           <p class="lead">
-            Fünf Fragen. Sie bekommen eine grobe Einstufung und ein Rechenbeispiel mit offengelegten Annahmen. Das ist keine Messung und keine Zusage.
+            Fünf Fragen. Sie bekommen eine grobe Einstufung und einen Vorschlag, womit Sie anfangen. Was sich bei Ihnen rechnet, prüfen Sie danach mit Ihren eigenen Zahlen im ROI-Rechner.
           </p>
         </div>
         <div class="check-card reveal">
@@ -1079,7 +1079,7 @@
           <div class="contact-points">
             <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3B5BFD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Technische Passung vor Beauftragung</div>
             <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3B5BFD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Einrichtung mit klarem Umfang</div>
-            <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3B5BFD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Antwort innerhalb von zwei Werktagen</div>
+            <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3B5BFD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Persönliche Antwort innerhalb von zwei Werktagen</div>
           </div>
           <div class="contact-direct">
             <div class="k">Direktkontakt</div>
@@ -1297,7 +1297,7 @@
       function done() {
         form.innerHTML = '<div class="form-done"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>' +
           '<h3>Danke – Ihre Anfrage wurde übertragen.</h3>' +
-          '<p>Wir prüfen Ihre Angaben und melden uns innerhalb von zwei Werktagen zum nächsten Schritt. Falls keine Antwort ankommt, schreiben Sie bitte direkt an info@agentic-gateway.de.</p></div>';
+          '<p>Wir antworten persönlich innerhalb von zwei Werktagen – mit einem Terminvorschlag für ein kostenloses 20-Minuten-Gespräch per Video oder Telefon. Falls keine Antwort ankommt, schreiben Sie bitte direkt an info@agentic-gateway.de.</p></div>';
       }
 
       form.addEventListener("submit", function (event) {
@@ -1443,20 +1443,16 @@
         count.textContent = "Ihr Ergebnis";
         var manual = (answers.heute && answers.heute.s) || 2;
         var hrs = (answers.stunden && answers.stunden.h) || 8;
-        var saved = Math.round(hrs * (manual >= 3 ? 0.55 : manual >= 2 ? 0.45 : 0.3));
-        if (saved < 2) saved = 2;
-        var euroMonth = Math.round(saved * 4.3 * 40 / 10) * 10;
         var level = (manual >= 3 || hrs >= 15) ? "Hoch" : (manual >= 2 || hrs >= 8) ? "Mittel" : "Solide";
         var rec = recMap[(answers.engpass && answers.engpass.rec) || "agent"];
-        var meta = { saved: saved, euroMonth: euroMonth, level: level, rec: rec.h };
+        var meta = { level: level, rec: rec.h };
         window.agTrack("check_complete", { potenzial: level, branche: val("branche") });
 
         var h = '<div class="check-fade">';
         h += '<div class="check-result-head"><span class="check-badge">Grobe Einstufung</span><span class="check-level">' + level + '</span></div>';
         h += '<p style="color:var(--muted);font-size:15.5px;">Auf Basis Ihrer Angaben — eine grobe erste Einschätzung, kein verbindliches Angebot.</p>';
-        h += '<div class="check-metrics"><div class="check-metric"><div class="big">~' + saved + ' h</div><div class="lbl">Rechenbeispiel: Stunden pro Woche</div></div>';
-        h += '<div class="check-metric"><div class="big">≈ ' + euroMonth.toLocaleString("de-DE") + ' €</div><div class="lbl">Rechenbeispiel: Zeitwert pro Monat (bei 40 €/h)</div></div></div>';
-        h += '<p style="color:var(--muted);font-size:14px;line-height:1.5;margin:-8px 0 20px;">Rechenbeispiel, keine Zusage: Je nach Ihrer heutigen Arbeitsweise setzen wir pauschal 30, 45 oder 55 % Ihrer angegebenen Stunden an, mindestens 2 Stunden, und 40 € je Stunde. Das sind Annahmen, keine Messwerte.</p>';
+        // Keine Stunden- oder Euro-Zahl aus fünf groben Fragen: Was sich rechnet, ermittelt der Besucher mit eigenen Zahlen.
+        h += '<p style="color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 20px;">Ob sich das bei Ihnen rechnet, hängt von Ihren eigenen Zahlen ab: <a href="/roi-rechner/">im ROI-Rechner nachrechnen</a> (Vorgänge pro Monat, Minuten je Vorgang, Stundensatz).</p>';
         h += '<div class="check-rec"><h4>Ihr empfohlener Start: ' + esc(rec.h) + '</h4><p>' + esc(rec.p) + '</p></div>';
         h += '<div class="check-email"><label for="checkMail">Ergebnis per E-Mail erhalten und Rückmeldung anfordern:</label>';
         h += '<form id="checkForm"><div class="hp" aria-hidden="true"><input id="checkHp" name="website" tabindex="-1" autocomplete="off" /></div><div class="row"><input id="checkMail" type="email" required placeholder="name@betrieb.de" autocomplete="email" />';
@@ -1479,8 +1475,7 @@
           email: email,
           branche: val("branche"), team: val("team"), engpass: val("engpass"),
           heute: val("heute"), stunden: val("stunden"),
-          potenzial: meta.level, einsparung_h_woche: meta.saved,
-          zeitwert_monat_eur: meta.euroMonth, empfehlung: meta.rec
+          potenzial: meta.level, empfehlung: meta.rec
         };
       }
 
@@ -1506,8 +1501,6 @@
           "Bürostunden/Woche: " + p.stunden,
           "",
           "Potenzial: " + p.potenzial,
-          "Rechenbeispiel: ~" + p.einsparung_h_woche + " h/Woche (Annahme, keine Zusage)",
-          "Zeitwert: ≈ " + p.zeitwert_monat_eur + " €/Monat",
           "Empfehlung: " + p.empfehlung
         ];
         window.location.href = "mailto:info@agentic-gateway.de?subject=" +
@@ -1529,8 +1522,8 @@
         body.innerHTML = '<div class="check-thanks check-fade"><div class="ico">' +
           '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
           '<h3>Ihre Anfrage wurde übertragen.</h3>' +
-          '<p>Wir prüfen Ihre Angaben und melden uns innerhalb von zwei Werktagen. Falls keine Antwort ankommt, schreiben Sie bitte direkt an info@agentic-gateway.de.</p>' +
-          '<a href="#preise" class="btn btn-ghost" style="margin-top:22px;">Solange das Paket ansehen</a></div>';
+          '<p>Wir antworten persönlich innerhalb von zwei Werktagen – mit einem Terminvorschlag für ein kostenloses 20-Minuten-Gespräch per Video oder Telefon. Falls keine Antwort ankommt, schreiben Sie bitte direkt an info@agentic-gateway.de.</p>' +
+          '<a href="#preise" class="btn btn-ghost" style="margin-top:22px;">In der Zwischenzeit: das Paket ansehen</a></div>';
       }
 
       renderStep();
