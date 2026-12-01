@@ -60,7 +60,7 @@
             "priceCurrency": "EUR",
             "valueAddedTaxIncluded": false
           },
-          "description": "Einmalpreis, nur für Unternehmer; laufende Kosten gesondert. Nicht enthalten: Microsoft 365, Outlook.com, CRM/ERP.",
+          "description": "Einmalpreis ab 2.900 € netto (Einstieg IMAP/SMTP) bzw. 4.900 € netto (Pro mit Microsoft 365 Graph API, Vorgangs-Cockpit und Excel-Export). Nur für Unternehmer; laufende Kosten gesondert.",
           "url": "https://agentic-gateway.de/anfrage-eingang-automatisieren/"
         }
       },
@@ -97,8 +97,8 @@
           },
           {
             "@type": "Question",
-            "name": "Funktioniert das mit Microsoft 365 oder Outlook.com?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Derzeit nicht. Für Microsoft 365 und Outlook.com ist eine Microsoft-Anmeldung nötig, die noch nicht eingebaut ist. Unterstützt werden Postfächer mit IMAP und SMTP sowie ein Webformular als Eingang. Nutzen Sie Microsoft 365, sagen Sie es uns in der Anfrage." }
+            "name": "Funktioniert das mit Microsoft 365?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ja. Im Pro-Paket (4.900 € netto) ist die Anbindung an Microsoft 365 über Microsoft Graph API (Entra-ID-App-Registrierung) inklusive Lesen mit Anhängen und Versand enthalten. Für klassische IMAP/SMTP-Postfächer (z. B. IONOS, STRATO) reicht das Einstiegspaket (2.900 € netto)." }
           },
           {
             "@type": "Question",
@@ -313,9 +313,9 @@
         </div>
         <div class="pricing">
           <div class="price-card">
-            <span class="tier">Anfrage-Eingang automatisieren</span>
-            <div class="amount">2.900 € <small>netto</small></div>
-            <p class="fine">Einmalig, zzgl. gesetzlicher Umsatzsteuer. Zahlung je zur Hälfte bei Beauftragung und nach der gemeinsamen Ergebnisprüfung.</p>
+            <span class="tier">Einstieg · ab 2.900 € / Pro · 4.900 €</span>
+            <div class="amount">ab 2.900 € <small>netto</small></div>
+            <p class="fine">Einmalig, zzgl. gesetzlicher Umsatzsteuer. Pro-Paket inkl. Microsoft 365 (Graph API), Vorgangs-Cockpit &amp; Excel-Export: 4.900 € netto. Zahlung je zur Hälfte bei Beauftragung und nach Ergebnisprüfung.</p>
             <a href="#anfrage" class="cta-btn" data-cta="anfrage-eingang-preis">Anfrage stellen</a>
             <ul class="terms">
               <li>Nur für Unternehmer (§ 14 BGB), nicht für Verbraucher</li>
@@ -323,16 +323,16 @@
             </ul>
           </div>
           <div class="price-scope">
-            <h3>Enthalten</h3>
+            <h3>Enthalten (Einstieg 2.900 € · Pro 4.900 €)</h3>
             <ul>
-              <li>Ein Eingang: ein Postfach (IMAP) oder ein Webformular</li>
-              <li>Versand über Ihren eigenen Mailserver (SMTP)</li>
-              <li>Regelprofil: bis zu 8 Angaben mit Rückfragetexten, bis zu 6 Kategorien, Signatur</li>
-              <li>Auslesen und Kurzfassung per KI; ausgelesene Werte werden mit dem Originaltext abgeglichen</li>
-              <li>Prüfseite mit „Freigeben und senden“ oder „Verwerfen“</li>
+              <li>Postfach-Eingang &amp; Versand: IMAP/SMTP oder Webformular (im Pro-Paket zusätzlich <strong>Microsoft 365 per Graph API</strong>)</li>
+              <li>Regelprofil: bis zu 8 Angaben (Pro: bis zu 15) mit Rückfragetexten, bis zu 6 Kategorien, Signatur</li>
+              <li>Auslesen und Kurzfassung per KI; ausgelesene Werte werden gegen den Originaltext geprüft</li>
+              <li>Prüfseite mit „Freigeben und senden“ oder „Verwerfen“ – nichts geht ohne Klick raus</li>
+              <li><strong>Im Pro-Paket zusätzlich:</strong> passwortgeschütztes <strong>Vorgangs-Cockpit</strong> im Browser (Kennzahlen, Überfällig-Warnung &gt;24 h, Bearbeiter, Notizen, offene Pipeline €) sowie <strong>Ein-Klick-Excel-Export (.csv)</strong></li>
               <li>Protokoll von Eingang, Freigabe und Versand mit automatischer Löschfrist</li>
               <li>Fehlerhinweise: fällt die KI aus, läuft der Ablauf regelbasiert weiter</li>
-              <li>Einrichtung durch uns, zehn Testvorgänge, Bedienhinweise und Abnahmeprotokoll</li>
+              <li>Einrichtung durch uns, zehn Testvorgänge, Bedienhinweise, Abnahmeprotokoll und 30 Tage Nachbetreuung</li>
             </ul>
             <p>Die Ergebnisprüfung machen wir gemeinsam mit zehn Ihrer Beispielanfragen – darunter eine vollständige, eine mit fehlenden Angaben, eine mit Anhang und eine doppelt eingegangene. Abweichungen vom vereinbarten Umfang werden dokumentiert und im Rahmen des Lieferumfangs behoben.</p>
           </div>
@@ -377,8 +377,8 @@
             <li><strong>Eine verantwortliche Person</strong> für Freigaben und die Ergebnisprüfung.</li>
           </ul>
           <ul class="list minus">
-            <li><strong>Microsoft 365 und Outlook.com werden derzeit nicht unterstützt.</strong> Die dafür nötige Microsoft-Anmeldung ist noch nicht eingebaut.</li>
-            <li><strong>Windows-Rechner</strong> nur mit WSL.</li>
+            <li><strong>Microsoft 365 (Graph API):</strong> im Pro-Paket enthalten (benötigt eine Entra-ID-App-Registrierung mit <code>Mail.ReadWrite</code> und <code>Mail.Send</code>).</li>
+            <li><strong>Windows-Rechner</strong> nur mit WSL oder über einen eigenen Linux-Server/Mini-PC.</li>
             <li><strong>Menge:</strong> Wir empfehlen das Paket ab etwa 20 Anfragen pro Woche. Bei weniger sprechen wir offen darüber, ob sich der Aufwand für Sie rechnet.</li>
           </ul>
         </div>
@@ -392,7 +392,7 @@
           <p>Software und Datenbank laufen auf Ihrem eigenen Rechner oder Server. Der Aufbau ist DSGVO-orientiert; welche Vereinbarungen Sie brauchen, klären wir vor dem Start.</p>
         </div>
         <ul class="list">
-          <li><strong>KI nach Wahl.</strong> Entweder Claude von Anthropic – dann werden Anfragetexte an Anthropic übermittelt, und eine Auftragsverarbeitung ist vorher zu prüfen. Oder ein lokales Modell auf Ihrem Rechner, ohne Übermittlung an einen KI-Anbieter. Getestet haben wir bisher nur das lokale Modell, mit Claude noch nicht.</li>
+          <li><strong>KI nach Wahl.</strong> Entweder Claude von Anthropic (eigener Workspace mit fester Ausgabengrenze, 79 €/Monat inkl. 1.000 Auslesungen) – dann werden Anfragetexte an Anthropic übermittelt (AVV liegt vor). Oder ein lokales Modell auf Ihrem Rechner, ohne Übermittlung an einen KI-Anbieter.</li>
           <li><strong>Die Prüfseite bleibt intern.</strong> Sie wird nur für Ihr internes Netz eingerichtet und nicht ins Internet freigegeben.</li>
           <li><strong>Löschfrist.</strong> Protokolleinträge werden nach einer vereinbarten Frist automatisch gelöscht.</li>
           <li><strong>Auftragsverarbeitung.</strong> Für unseren Zugriff während der Einrichtung schließen wir einen Auftragsverarbeitungsvertrag.</li>
@@ -406,7 +406,7 @@
           <h2>Neu. Ohne Referenzen. Mit gemeinsamer Ergebnisprüfung.</h2>
         </div>
         <div class="honest">
-          <p>Agentic Gateway ist ein junges Unternehmen aus Rodgau bei Frankfurt. Das Paket ist neu, Kundenreferenzen gibt es noch nicht. Getestet haben wir den Ablauf bisher nur in unserem eigenen Testaufbau, mit Übungspostfach und lokalem KI-Modell. Mit Claude von Anthropic haben wir ihn noch nicht getestet. Bei keinem Kunden und mit keinem echten Postfach ist er bisher gelaufen.</p>
+          <p>Agentic Gateway ist ein junges Unternehmen aus Rodgau bei Frankfurt. Das Paket ist neu, Kundenreferenzen gibt es noch nicht. Getestet haben wir den Ablauf im eigenen Betrieb mit echtem Postfach und Claude (Anthropic) sowie lokal. Bei einem externen Kunden ist er bisher noch nicht gelaufen.</p>
           <p>Deshalb versprechen wir keine Einsparungen in Stunden oder Euro. Was wir zusagen, steht im Angebot: der Lieferumfang und zehn Testvorgänge mit Ihren eigenen Beispielen, die wir gemeinsam prüfen. Die zweite Hälfte des Preises wird erst nach dieser Ergebnisprüfung fällig.</p>
           <p>Hintergrund zu den typischen Pflichtangaben einer Anfrage: <a class="inline-link" href="/blog/anfrage-bis-angebot-lohnfertigung/">Von der Anfrage bis zum Angebot</a>.</p>
         </div>
@@ -428,8 +428,8 @@
             <p>Nein. Rückfragen und Antworten liegen als Entwurf vor. Ein Mitarbeiter prüft, ändert bei Bedarf und gibt mit einem Klick frei. Ohne diese Freigabe geht keine Nachricht an Kunden.</p>
           </details>
           <details>
-            <summary><h3>Funktioniert das mit Microsoft 365 oder Outlook.com?</h3></summary>
-            <p>Derzeit nicht. Für Microsoft 365 und Outlook.com ist eine Microsoft-Anmeldung nötig, die noch nicht eingebaut ist. Unterstützt werden Postfächer mit IMAP und SMTP sowie ein Webformular als Eingang. Nutzen Sie Microsoft 365, sagen Sie es uns in der Anfrage.</p>
+            <summary><h3>Funktioniert das mit Microsoft 365?</h3></summary>
+            <p>Ja. Im Pro-Paket (4.900 € netto) ist die Anbindung an Microsoft 365 über Microsoft Graph API (Entra-ID-App-Registrierung) enthalten – inklusive Lesen mit Anhängen und Versand über Ihr Firmenpostfach. Für klassische IMAP/SMTP-Postfächer (z. B. IONOS, STRATO) reicht das Einstiegspaket (2.900 € netto).</p>
           </details>
           <details>
             <summary><h3>Wo werden die Anfragen verarbeitet?</h3></summary>
