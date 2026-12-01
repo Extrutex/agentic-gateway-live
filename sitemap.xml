@@ -8,7 +8,25 @@
   </url>
   <url>
     <loc>https://agentic-gateway.de/anfrage-eingang-automatisieren/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://agentic-gateway.de/microsoft-365-anfragen-automatisieren/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://agentic-gateway.de/excel-anfragenliste-ersetzen/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://agentic-gateway.de/lohnfertigung-anfrage-automatisieren/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
