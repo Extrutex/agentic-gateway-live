@@ -1,0 +1,140 @@
+/*
+ * Agentic Gateway – Dark Mode.
+ * Wird nach legal.css / experience.css geladen und greift nur bei html[data-theme="dark"].
+ * Prinzip: Farb-Tokens umdrehen; dunkle Flächen (Bänder, Pro-Karte, Fallstudie) bleiben dunkel,
+ * Buttons mit --ink-Hintergrund werden zu hellen Buttons.
+ */
+.ag-theme-toggle {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: transparent;
+  color: var(--ink); cursor: pointer; padding: 0; margin-right: 8px;
+  transition: background .2s, border-color .2s;
+}
+.ag-theme-toggle:hover { background: var(--paper-deep); border-color: var(--ink); }
+.ag-theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.ag-theme-toggle .ag-ico-sun { display: none; }
+html[data-theme="dark"] .ag-theme-toggle .ag-ico-sun { display: inline-grid; }
+html[data-theme="dark"] .ag-theme-toggle .ag-ico-moon { display: none; }
+.ag-theme-floating { position: fixed; right: 16px; bottom: 16px; z-index: 90; background: var(--card); }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14110e;
+  --paper-deep: #1b1713;
+  --card: #1f1b16;
+  --ink: #f1ece3;
+  --ink-soft: #d3cbbc;
+  --muted: #aaa190;
+  --faint: #978e7d;
+  --line: #342e26;
+  --line-strong: #4a4237;
+  --accent: #8ea0ff;
+  --accent-deep: #aebaff;
+  --accent-wash: #1e2342;
+  --ok: #5ed08d;
+  --ok-wash: #12281b;
+  --warn: #f1b75e;
+  --warn-wash: #2d2410;
+  --danger: #ff8176;
+  --on-dark: #cfc6b6;
+  --on-dark-strong: #faf7f2;
+  --dark: #0c0a08;
+  --dark-card: #1a1612;
+  --dark-line: #302a23;
+  --dark-muted: #a79d8d;
+}
+
+html[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
+html[data-theme="dark"] ::selection { background: #3b5bfd; color: #fff; }
+
+/* Navigation */
+html[data-theme="dark"] .nav { background: rgba(20, 17, 14, .86); border-bottom-color: rgba(74, 66, 55, .7); }
+html[data-theme="dark"] .sticky-cta { background: rgba(20, 17, 14, .94); }
+html[data-theme="dark"] .mobile-menu { background: var(--paper); }
+
+/* Buttons: gefüllte Akzentflächen behalten kräftiges Blau mit weißer Schrift */
+html[data-theme="dark"] .btn-ink,
+html[data-theme="dark"] .nav-cta,
+html[data-theme="dark"] .cta-btn { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .btn-ink:hover { background: #fff; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .6); }
+html[data-theme="dark"] .btn-ghost:hover { background: rgba(255, 255, 255, .05); }
+html[data-theme="dark"] .btn-light { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .btn-light:hover { background: #fff; }
+html[data-theme="dark"] .skip-link { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .flow-step.active .flow-num,
+html[data-theme="dark"] .check-progress span,
+html[data-theme="dark"] .sector:hover::before,
+html[data-theme="dark"] .lab-tab[aria-pressed="true"] { background: #3b5bfd; border-color: #3b5bfd; color: #fff; }
+
+/* Markenzeichen und dunkle Bänder bleiben dunkel */
+html[data-theme="dark"] .brand-mark { background: #2a241d; border: 1px solid var(--line-strong); }
+html[data-theme="dark"] .closing { background: #1a1612; border: 1px solid var(--line-strong); color: var(--on-dark-strong); }
+html[data-theme="dark"] .plan-featured,
+html[data-theme="dark"] .case-section { background: var(--dark); border-color: var(--dark-line); }
+
+/* Karten, Formulare, Fenster */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea { background: var(--paper-deep); color: var(--ink); border-color: var(--line-strong); }
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus { background: var(--card); box-shadow: 0 0 0 3.5px rgba(142, 160, 255, .22); }
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: var(--faint); }
+html[data-theme="dark"] .form-status[data-state="error"] { color: var(--danger); }
+
+/* Zustandsplaketten (Demo) */
+html[data-theme="dark"] .demo-status.is-ok,
+html[data-theme="dark"] .st-ok .demo-ico { background: var(--ok-wash); color: var(--ok); }
+html[data-theme="dark"] .demo-status.is-open,
+html[data-theme="dark"] .st-unklar .demo-ico,
+html[data-theme="dark"] .demo-hints li.warn { background: var(--warn-wash); color: var(--warn); }
+html[data-theme="dark"] .st-fehlt .demo-ico { background: #331614; color: var(--danger); }
+
+/* experience.css: Integrations-Labor, Hero-Flow */
+html[data-theme="dark"] .integration-lab { background: var(--paper-deep); }
+html[data-theme="dark"] .lab-stage { background: linear-gradient(135deg, #1b1a2e, #1b1713); border-color: var(--line-strong); }
+html[data-theme="dark"] .lab-label { color: var(--muted); }
+html[data-theme="dark"] .lab-nodes span { background: var(--card); border-color: var(--line-strong); color: var(--ink); }
+html[data-theme="dark"] .lab-nodes span:last-child { border-color: #8ea0ff; color: #aebaff; }
+html[data-theme="dark"] .lab-nodes span:not(:last-child)::after { color: var(--faint); }
+html[data-theme="dark"] .lab-tab { color: var(--ink); border-color: var(--line-strong); }
+html[data-theme="dark"] #labRule { background: rgba(255, 255, 255, .05); }
+html[data-theme="dark"] .roadmap-note { color: var(--muted); }
+html[data-theme="dark"] .roadmap-note strong { color: var(--ink); }
+html[data-theme="dark"] .hero .flow { background: linear-gradient(155deg, var(--card) 20%, #1a1830 100%); border-color: var(--line-strong); }
+html[data-theme="dark"] .hero .flow::after { border-color: rgba(255, 255, 255, .06); }
+html[data-theme="dark"] .service:hover { background: rgba(255, 255, 255, .04); }
+html[data-theme="dark"] .service:hover .service-tags span,
+html[data-theme="dark"] .sector::before { background: var(--accent-wash); color: var(--accent-deep); border-color: #343c72; }
+html[data-theme="dark"] .sector:hover,
+html[data-theme="dark"] .plan:not(.plan-featured):hover,
+html[data-theme="dark"] .tier-card:hover { border-color: #5666b8; }
+html[data-theme="dark"] .service-num { color: var(--accent); }
+html[data-theme="dark"] .nav-links a::after { background: var(--accent); }
+
+/* Bilder/Logos mit hellem Hintergrund nicht grell leuchten lassen */
+html[data-theme="dark"] img:not([src$=".svg"]) { filter: brightness(.92); }
+@media (prefers-reduced-motion: no-preference) {
+  html { transition: background-color .25s; }
+}
+
+/* Dunkle Flächen: Tokens lokal zurück auf helle Schrift, damit Überschriften lesbar bleiben */
+html[data-theme="dark"] .plan-featured,
+html[data-theme="dark"] .case-section,
+html[data-theme="dark"] .closing {
+  --paper: #faf7f2;
+  --ink: #faf7f2;
+  --ink-soft: #d9d2c6;
+  --muted: #b5ac9c;
+  --line: #3a342c;
+  --line-strong: #4a4237;
+  --accent: #8fa3ff;
+  --accent-deep: #aebaff;
+}
+html[data-theme="dark"] .plan-featured .btn-ink,
+html[data-theme="dark"] .case-section .btn-ink,
+html[data-theme="dark"] .closing .btn-ink,
+html[data-theme="dark"] .plan-featured .btn-light,
+html[data-theme="dark"] .case-section .btn-light,
+html[data-theme="dark"] .closing .btn-light { background: #faf7f2; color: #191613; }
