@@ -82,6 +82,40 @@
     .wform .form-hint { margin-top: 14px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
     .wform .form-hint a { color: var(--accent); font-weight: 600; }
     .wform .cta-btn { margin-top: 18px; width: 100%; }
+    .vn { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: stretch; }
+    .vn-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 24px 22px; display: flex; flex-direction: column; gap: 14px; }
+    .vn-panel.after { border-color: var(--accent); box-shadow: 0 26px 60px -40px rgba(59,91,253,.45); }
+    .vn-tag { font: 600 12px/1 var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .vn-panel.after .vn-tag { color: var(--accent); }
+    .vn-mail { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+    .vn-mail b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
+    .vn-mail i { color: var(--ink); }
+    .vn-pain { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; color: var(--ink-soft); }
+    .vn-pain li { display: flex; gap: 10px; align-items: baseline; }
+    .vn-pain li::before { content: "✕"; color: #C2410C; font-weight: 700; flex: none; }
+    .vn-check { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+    .vn-check li { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 8px 12px; border-radius: 8px; background: var(--paper); font-size: 14.5px; color: var(--ink); }
+    .vn-check li span:last-child { font-weight: 600; }
+    .vn-check .ok span:last-child { color: #15803D; }
+    .vn-check .miss { background: rgba(194,65,12,.08); }
+    .vn-check .miss span:last-child { color: #C2410C; }
+    .vn-draft { border: 1px dashed var(--accent); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+    .vn-draft b { color: var(--ink); }
+    .vn-approve { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--muted); }
+    .vn-approve span.btnlike { background: var(--ink); color: var(--paper); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+    .vn-arrow { display: flex; align-items: center; color: var(--accent); }
+    .vn-arrow svg { width: 40px; height: 40px; }
+    .vn-note { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+    .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
+    .steps4 div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px 18px; }
+    .steps4 div::before { counter-increment: s; content: "0" counter(s); display: block; font: 600 13px/1 var(--font-mono, monospace); color: var(--accent); margin-bottom: 10px; }
+    .steps4 h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--ink); }
+    .steps4 p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+    @media (max-width: 820px) {
+      .vn { grid-template-columns: 1fr; }
+      .vn-arrow { justify-content: center; transform: rotate(90deg); }
+      .steps4 { grid-template-columns: 1fr 1fr; }
+    }
     .hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
     @media (max-width: 820px) {
       .cols, .pilot, .wform .row { grid-template-columns: 1fr; }
@@ -129,6 +163,51 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Einstieg 2.900 € · Pro mit Cockpit 4.900 € netto</li>
         </ul>
       </header>
+
+      <section class="block" id="vorher-nachher" aria-labelledby="vn-title">
+        <div class="block-head">
+          <span class="label">Vorher / Nachher</span>
+          <h2 id="vn-title">Dieselbe Anfrage. Einmal liegt sie, einmal ist sie geprüft.</h2>
+        </div>
+        <div class="vn">
+          <div class="vn-panel">
+            <span class="vn-tag">Heute im Postfach</span>
+            <div class="vn-mail"><b>AW: Anfrage Halter</b>„Hallo, wir bräuchten 50 Stück vom Halter in PA12, bis KW 51. <i>Zeichnung reiche ich nach.</i>“</div>
+            <ul class="vn-pain">
+              <li>Liegt zwischen Werbung und Lieferantenpost</li>
+              <li>Fehlende Zeichnung fällt erst beim Kalkulieren auf</li>
+              <li>Rückfrage wird von Hand geschrieben – oder vergessen</li>
+              <li>Stand steht in einer Excel-Liste, die keiner pflegt</li>
+            </ul>
+          </div>
+          <div class="vn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="vn-panel after">
+            <span class="vn-tag">Mit dem Anfrage-Eingang</span>
+            <ul class="vn-check" aria-label="Geprüfte Angaben">
+              <li class="ok"><span>Stückzahl · 50</span><span>✓ vorhanden</span></li>
+              <li class="ok"><span>Werkstoff · PA12</span><span>✓ vorhanden</span></li>
+              <li class="ok"><span>Liefertermin · KW 51</span><span>✓ vorhanden</span></li>
+              <li class="miss"><span>CAD / Zeichnung</span><span>✕ kein Anhang</span></li>
+            </ul>
+            <div class="vn-draft"><b>Rückfrage-Entwurf:</b> „Vielen Dank für Ihre Anfrage. Damit wir kalkulieren können, senden Sie uns bitte die STEP-Datei oder Zeichnung zum Halter.“</div>
+            <div class="vn-approve"><span>Geht erst raus, wenn Sie freigeben.</span><span class="btnlike">Freigeben</span></div>
+          </div>
+        </div>
+        <p class="vn-note">Schematische Darstellung mit einer Beispielanfrage. Ob ein Anhang vorhanden ist, entscheidet eine feste Regel anhand der echten Dateianhänge, nicht der Text der E-Mail.</p>
+      </section>
+
+      <section class="block" aria-labelledby="steps-title">
+        <div class="block-head">
+          <span class="label">Ablauf</span>
+          <h2 id="steps-title">Vier Schritte, ein Mensch entscheidet.</h2>
+        </div>
+        <div class="steps4">
+          <div><h3>Eingang</h3><p>Kundenmail kommt in Ihrem Firmenpostfach an.</p></div>
+          <div><h3>Auslesen</h3><p>Stückzahl, Werkstoff, Termin und Anhänge werden erfasst.</p></div>
+          <div><h3>Prüfen</h3><p>Ihre Pflichtangaben-Regeln markieren, was fehlt.</p></div>
+          <div><h3>Freigeben</h3><p>Rückfrage liegt als Entwurf bereit – ein Klick, raus.</p></div>
+        </div>
+      </section>
 
       <section class="block">
         <div class="block-head">
